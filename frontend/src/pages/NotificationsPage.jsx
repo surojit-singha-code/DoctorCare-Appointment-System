@@ -19,23 +19,31 @@ export default function NotificationsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
     setError("");
-    try {
-      const data = await getNotifications();
-      setItems(data.notifications || []);
-      setUnreadCount(data.unreadCount || 0);
-    } catch (err) {
-      setError(getErrorMessage(err, "Could not load notifications"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getNotifications()
+      .then((data) => {
+        if (!active) return;
+        setItems(data.notifications || []);
+        setUnreadCount(data.unreadCount || 0);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, "Could not load notifications"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick]);
 
   const handleRead = async (id) => {
     try {

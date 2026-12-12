@@ -14,21 +14,29 @@ export default function PatientDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
     setError("");
-    try {
-      setData(await getPatientDashboard());
-    } catch (err) {
-      setError(getErrorMessage(err, "Failed to load dashboard"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getPatientDashboard()
+      .then((d) => {
+        if (active) setData(d);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, "Failed to load dashboard"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick]);
 
   if (loading) return <Spinner label="Loading dashboard..." />;
   if (error || !data) {

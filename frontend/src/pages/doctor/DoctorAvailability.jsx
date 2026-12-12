@@ -32,34 +32,36 @@ export default function DoctorAvailability() {
   const [blockedSlots, setBlockedSlots] = useState([]);
   const [blockForm, setBlockForm] = useState({ date: "", time: "", reason: "" });
 
-  const load = async () => {
-    setLoading(true);
-    try {
-      const data = await getDoctorAvailability();
-      const av = data.availability || {};
-      setWorkingDays(av.workingDays?.length ? av.workingDays : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
-      setStartTime(av.startTime || "09:00");
-      setEndTime(av.endTime || "18:00");
-      setSlotDuration(av.slotDuration || 30);
-      setBreakStart(av.breakStart || "");
-      setBreakEnd(av.breakEnd || "");
-      setConsultationFee(data.consultationFee ?? 500);
-      setHolidays(av.holidays || []);
-      setAvailableSlots(data.availableSlots || []);
-      setBlockedSlots(av.blockedSlots || []);
-      if (data.availableSlots?.length) {
-        setBlockForm((p) => ({ ...p, time: p.time || data.availableSlots[0] }));
-      }
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load availability"));
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getDoctorAvailability()
+      .then((data) => {
+        if (!active) return;
+        const av = data.availability || {};
+        setWorkingDays(av.workingDays?.length ? av.workingDays : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+        setStartTime(av.startTime || "09:00");
+        setEndTime(av.endTime || "18:00");
+        setSlotDuration(av.slotDuration || 30);
+        setBreakStart(av.breakStart || "");
+        setBreakEnd(av.breakEnd || "");
+        setConsultationFee(data.consultationFee ?? 500);
+        setHolidays(av.holidays || []);
+        setAvailableSlots(data.availableSlots || []);
+        setBlockedSlots(av.blockedSlots || []);
+        if (data.availableSlots?.length) {
+          setBlockForm((p) => ({ ...p, time: p.time || data.availableSlots[0] }));
+        }
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load availability"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [toast]);
 
   const toggleDay = (day) => {
     setWorkingDays((prev) => (prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]));

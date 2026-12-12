@@ -43,20 +43,28 @@ export default function DoctorAppointments() {
   const [reschedAppt, setReschedAppt] = useState(null);
   const [reschedForm, setReschedForm] = useState({ date: "", time: "" });
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
-    try {
-      setData(await getDoctorAppointments());
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load appointments"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getDoctorAppointments()
+      .then((d) => {
+        if (active) setData(d);
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load appointments"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick, toast]);
 
   const appointments = data?.appointments || [];
   const counts = useMemo(() => {

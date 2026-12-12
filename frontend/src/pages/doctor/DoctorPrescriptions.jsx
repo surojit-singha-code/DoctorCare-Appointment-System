@@ -31,25 +31,30 @@ export default function DoctorPrescriptions() {
     medicines: [{ ...EMPTY_MED }],
   });
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
-    try {
-      const [rxList, apptData] = await Promise.all([
-        getDoctorPrescriptions(),
-        getDoctorAppointments(),
-      ]);
-      setPrescriptions(rxList);
-      setAppointments(apptData.appointments || []);
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load prescriptions"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    Promise.all([getDoctorPrescriptions(), getDoctorAppointments()])
+      .then(([rxList, apptData]) => {
+        if (!active) return;
+        setPrescriptions(rxList);
+        setAppointments(apptData.appointments || []);
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load prescriptions"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick, toast]);
 
   const openNew = () => {
     const firstEligible = appointments.find((a) => !["Cancelled", "Rejected"].includes(a.status));

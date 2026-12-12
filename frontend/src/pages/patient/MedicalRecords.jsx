@@ -33,21 +33,29 @@ export default function MedicalRecords() {
     fileData: "",
   });
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
     setError("");
-    try {
-      setData(await getMedicalRecords());
-    } catch (err) {
-      setError(getErrorMessage(err, "Failed to load medical records"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getMedicalRecords()
+      .then((d) => {
+        if (active) setData(d);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, "Failed to load medical records"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick]);
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
