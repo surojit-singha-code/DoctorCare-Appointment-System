@@ -1,8 +1,8 @@
-# DoctorCare – Project Audit Report
+# Doctor Care Appointment System – Project Audit Report
 
 ## 1. Executive Summary
 
-This document audits the existing **DoctorCare – Doctor Appointment Booking System** codebase (`backend/` Express + Mongoose/MongoDB, `frontend/` React 19 + Vite). While the project has a clean starter structure, multi-language foundation (`en`, `bn`, `hi`, `mr`), and basic JWT auth + MongoDB booking, it currently lacks role isolation, complete clinical/administrative workflows, relational models for prescriptions/reviews/notifications/specializations, and critical safeguards in the backend APIs.
+This document audits the existing **Doctor Care Appointment System** (`Doctor Care`) codebase (`backend/` Express + Mongoose/MongoDB, `frontend/` React 19 + Vite). While the project has a clean starter structure, multi-language foundation (`en`, `bn`, `hi`, `mr`), and basic JWT auth + MongoDB booking, it currently lacks role isolation, complete clinical/administrative workflows, relational models for prescriptions/reviews/notifications/specializations, and critical safeguards in the backend APIs.
 
 ---
 

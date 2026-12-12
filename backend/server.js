@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
+const BRAND = require("./constants/brand");
 
 const authRoutes = require("./routes/authRoutes");
 const doctorRoutes = require("./routes/doctorRoutes");
@@ -20,7 +21,11 @@ app.use(
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.json({ message: "DoctorCare API running", status: "success" });
+  res.json({
+    message: `${BRAND.APP_NAME} API running`,
+    application: BRAND.APP_NAME,
+    status: "success",
+  });
 });
 
 app.use("/api/auth", authRoutes);
@@ -38,5 +43,7 @@ const PORT = process.env.PORT || 5000;
 
 connectDB().then(async () => {
   if (process.env.SEED_DEMO === "true") await require("./utils/ensureDemo")();
-  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+  app.listen(PORT, () =>
+    console.log(`${BRAND.APP_NAME} server running on http://localhost:${PORT}`)
+  );
 });

@@ -1,8 +1,16 @@
 {
-  "name": "doctorcare-backend",
+  "name": "doctorcare-appointment-system-backend",
   "version": "1.0.0",
-  "description": "DoctorCare REST API (Express + MongoDB)",
+  "description": "Doctor Care Appointment System REST API (Express + MongoDB)",
   "main": "server.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surojit-singha-code/DoctorCare-Appointment-System.git"
+  },
+  "homepage": "https://github.com/surojit-singha-code/DoctorCare-Appointment-System#readme",
+  "bugs": {
+    "url": "https://github.com/surojit-singha-code/DoctorCare-Appointment-System/issues"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",

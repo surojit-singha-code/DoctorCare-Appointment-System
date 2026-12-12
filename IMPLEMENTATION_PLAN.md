@@ -1,4 +1,4 @@
-# DoctorCare – Implementation Plan
+# Doctor Care Appointment System – Implementation Plan
 
 ## 1. Guiding Principles
 - Upgrade the existing codebase incrementally while preserving all existing database records (`users`, `doctors`, `appointments`).
@@ -50,7 +50,7 @@
    - Landing `Home`, `Doctors`, `DoctorProfile`, `About`, `Emergency`, `Login`, `Register`.
    - Redirects any already-authenticated user away from `/login` and `/register` (and redirects Doctor/Admin away from public patient pages to their dashboards).
 2. **Patient Panel (`PatientLayout` — Soft Teal & Warm Mint Patient-Friendly UI)**:
-   - Sidebar: `Dashboard`, `Find Doctors`, `My Appointments`, `Medical Records`, `My Profile`, `Notifications`, `About DoctorCare`, `Emergency Help`, `Logout`.
+   - Sidebar: `Dashboard`, `Find Doctors`, `My Appointments`, `Medical Records`, `My Profile`, `Notifications`, `About Doctor Care`, `Emergency Help`, `Logout`.
    - Pages: `PatientDashboard`, `Doctors`, `DoctorProfile`, `Appointment`, `MyAppointments`, `MedicalRecords`, `Profile`, `Notifications`, `About`, `Emergency`.
 3. **Doctor Panel (`DoctorLayout` — Clinical Deep-Teal / Slate Clinical UI)**:
    - Exact 12-item sidebar: `Dashboard`, `My Profile`, `My Appointments`, `My Patients`, `Availability & Schedule`, `Prescriptions`, `Reviews & Ratings`, `Earnings & Reports`, `Notifications`, `Settings`, `About Doctor Care`, `Logout`.

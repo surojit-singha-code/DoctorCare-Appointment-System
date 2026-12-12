@@ -1,8 +1,17 @@
 {
-  "name": "doctorcare-frontend",
+  "name": "doctorcare-appointment-system-frontend",
   "private": true,
   "version": "1.0.0",
+  "description": "Doctor Care Appointment System Frontend (React + Vite)",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surojit-singha-code/DoctorCare-Appointment-System.git"
+  },
+  "homepage": "https://github.com/surojit-singha-code/DoctorCare-Appointment-System#readme",
+  "bugs": {
+    "url": "https://github.com/surojit-singha-code/DoctorCare-Appointment-System/issues"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
