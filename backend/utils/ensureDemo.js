@@ -41,6 +41,10 @@ async function migrateAppointmentIndex() {
 }
 
 async function ensureBaseMetadata() {
+  // Backfill safe defaults on legacy doctor documents without overwriting existing values
+  await Doctor.updateMany({ isActive: { $exists: false } }, { $set: { isActive: true } });
+  await Doctor.updateMany({ approvalStatus: { $exists: false } }, { $set: { approvalStatus: "Approved" } });
+
   const doctorSpecs = await Doctor.distinct("specialization");
   const allNames = new Map();
   DEFAULT_SPECIALIZATIONS.forEach((s) => allNames.set(s.name, s.description));

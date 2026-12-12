@@ -23,9 +23,9 @@ const createAppointment = async (req, res) => {
 
     const doctorDoc = await Doctor.findOne({
       _id: doctor,
-      isActive: true,
+      isActive: { $ne: false },
       isDeleted: { $ne: true },
-      approvalStatus: "Approved",
+      approvalStatus: { $nin: ["Pending", "Rejected"] },
     });
 
     if (!doctorDoc) {
@@ -291,9 +291,9 @@ const rescheduleAppointment = async (req, res) => {
 
     const doctorDoc = await Doctor.findOne({
       _id: existing.doctor,
-      isActive: true,
+      isActive: { $ne: false },
       isDeleted: { $ne: true },
-      approvalStatus: "Approved",
+      approvalStatus: { $nin: ["Pending", "Rejected"] },
     });
 
     if (!doctorDoc) {

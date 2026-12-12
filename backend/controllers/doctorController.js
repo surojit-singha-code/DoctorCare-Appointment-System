@@ -18,9 +18,9 @@ const getDoctors = async (req, res) => {
     } = req.query;
 
     const filter = {
-      isActive: true,
+      isActive: { $ne: false },
       isDeleted: { $ne: true },
-      approvalStatus: "Approved",
+      approvalStatus: { $nin: ["Pending", "Rejected"] },
     };
 
     if (search) {
@@ -72,8 +72,8 @@ const getDoctorById = async (req, res) => {
     const doctor = await Doctor.findOne({
       _id: req.params.id,
       isDeleted: { $ne: true },
-      isActive: true,
-      approvalStatus: "Approved",
+      isActive: { $ne: false },
+      approvalStatus: { $nin: ["Pending", "Rejected"] },
     });
 
     if (!doctor) {
@@ -120,8 +120,8 @@ const getDoctorSlotsForDate = async (req, res) => {
     const doctor = await Doctor.findOne({
       _id: id,
       isDeleted: { $ne: true },
-      isActive: true,
-      approvalStatus: "Approved",
+      isActive: { $ne: false },
+      approvalStatus: { $nin: ["Pending", "Rejected"] },
     });
 
     if (!doctor) {
