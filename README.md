@@ -1,44 +1,22 @@
 # Doctor Care Appointment System
 
-Find verified doctors and book appointments online with **Doctor Care** (`Doctor Care Appointment System`). Built with a React + Vite frontend and an Express + MongoDB backend.
-The interface is available in English, বাংলা, हिन्दी and मराठी.
+A full-stack healthcare appointment management platform (**Doctor Care**) with completely isolated **Patient**, **Doctor**, and **Admin** portals, real-time slot availability, digital prescriptions, medical records, reviews, and analytics.
 
 **Repository:** https://github.com/surojit-singha-code/DoctorCare-Appointment-System
 
-## Features
+## Technology Stack
 
-- Browse and search doctors, filter by specialty, view full profiles
-- Register / log in (JWT), protected booking and appointment pages
-- Book a date and time slot (already-booked slots are disabled and double booking is blocked by the API)
-- View and cancel your appointments
-- Doctor and Admin dashboards for schedule management, approvals, and overview
-- Emergency page with national helpline numbers (112, 108, 102, 1098, 14416)
+- **Frontend:** React 19, Vite 8, React Router 7, Axios, Custom SVG Charts, Multi-language i18n (`en`, `bn`, `hi`, `mr`)
+- **Backend:** Node.js, Express 5, Mongoose 9, JWT (`jsonwebtoken`), `bcryptjs`
+- **Database:** MongoDB
 
-## Project structure
+## Role-Based Portals
 
-```text
-backend/
-  server.js            App entry (CORS, routes, 404)
-  config/db.js         MongoDB connection
-  constants/brand.js   Centralized branding constants
-  controllers/         auth, doctor, appointment logic
-  middleware/          JWT auth, role guards
-  models/              User, Doctor, Appointment, and clinical metadata
-  routes/              API route definitions
-  scripts/seedDoctors.js
-  utils/generateToken.js
+1. **Patient Portal (`/patient/*`):** Dashboard, Find Doctors (search, specialization, experience, fee, availability, rating sort), Doctor Profile, Appointment Booking (double-booking & past-date protection), My Appointments (cancel, reschedule, view Rx, rate doctor), Medical Records (prescriptions & document upload), My Profile, Notifications, About & Emergency.
+2. **Doctor Portal (`/doctor/*`):** Dedicated clinical sidebar & dashboard, My Profile (with admin verification for sensitive credentials), My Appointments (Accept, Reject, Complete, Cancel, Reschedule, Remarks), My Patients, Availability & Schedule (working days/hours, breaks, slot duration, holidays, block slots with conflict checks), Prescriptions, Reviews & Ratings, Earnings & Reports, Notifications, Settings.
+3. **Admin Portal (`/admin/*`):** System Dashboard with real-time KPIs & charts, Doctor Management (Add with login, Edit, Approve/Reject, Activate/Deactivate, Safe Soft-Remove preserving history), Patient Management, Appointment Management, Specialization Management, Reviews Moderation (with audit trail), Reports & CSV Export, Notifications, Platform Settings.
 
-frontend/src/
-  components/          Navbar, Footer, DoctorCard, FormField, dialogs, state blocks
-  pages/               One file per route
-  context/ + hooks/    Auth, language, and page title providers/hooks
-  services/            Axios API layer
-  i18n/                Translation files (en, bn, hi, mr)
-  styles/              base.css (tokens), components.css, pages.css
-  utils/, constants/   Helpers, brand config, and shared static data
-```
-
-## Getting started
+## Installation & Setup
 
 ### 1. Clone the repository
 
@@ -47,43 +25,38 @@ git clone https://github.com/surojit-singha-code/DoctorCare-Appointment-System.g
 cd DoctorCare-Appointment-System
 ```
 
-### 2. Backend
+### 2. Backend Setup
 
 ```bash
 cd backend
-cp .env.example .env      # set MONGO_URI and a long random JWT_SECRET
+cp .env.example .env      # Configure MONGO_URI, JWT_SECRET, PORT=5000, CLIENT_URL=http://localhost:5173, SEED_DEMO=true
 npm install
-npm run seed              # optional: adds sample doctors
-npm run dev               # http://localhost:5000
+npm run seed              # Optional: seeds 4 sample doctors
+npm run dev               # Runs on http://localhost:5000
 ```
 
-### 3. Frontend
+### 3. Frontend Setup
 
 ```bash
 cd frontend
-cp .env.example .env      # optional, defaults to http://localhost:5000/api
+cp .env.example .env      # VITE_API_URL=http://localhost:5000/api
 npm install
-npm run dev               # http://localhost:5173
+npm run dev               # Runs on http://localhost:5173
 ```
 
-## Demo credentials (when `SEED_DEMO=true`)
+## Demo Credentials (when `SEED_DEMO=true`)
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Patient | `patient@demo.com` | `Patient@123` |
-| Doctor | `doctor@demo.com` | `Doctor@123` |
-| Admin | `admin@demo.com` | `Admin@123` |
+| Role | Email | Password | Portal |
+| --- | --- | --- | --- |
+| Patient | `patient@demo.com` | `Patient@123` | `/patient/dashboard` |
+| Doctor | `doctor@demo.com` | `Doctor@123` | `/doctor/dashboard` |
+| Admin | `admin@demo.com` | `Admin@123` | `/admin/dashboard` |
 
-## API overview
+## Documentation
 
-| Method | Endpoint | Access |
-| --- | --- | --- |
-| POST | `/api/auth/register`, `/api/auth/login` | Public |
-| GET | `/api/doctors`, `/api/doctors/:id` | Public |
-| POST | `/api/doctors` | Admin |
-| POST | `/api/appointments` | Logged in (Patient) |
-| GET | `/api/appointments/my` | Logged in |
-| GET | `/api/appointments/booked-slots?doctorId=&date=` | Logged in |
-| PUT | `/api/appointments/:id/cancel` | Logged in (own appointments) |
-
-To create an admin, set `role` to `admin` for a user document in MongoDB.
+- [PROJECT_AUDIT.md](PROJECT_AUDIT.md) — Initial codebase audit and identified gaps
+- [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) — Architecture, database, and UI plan
+- [FEATURE_CHECKLIST.md](FEATURE_CHECKLIST.md) — Implementation and testing status matrix
+- [DATABASE_DOCUMENTATION.md](DATABASE_DOCUMENTATION.md) — Collections, relationships, constraints, and migrations
+- [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — Complete REST API reference
+- [REBRANDING_REPORT.md](REBRANDING_REPORT.md) — Branding standardization summary
