@@ -2,22 +2,21 @@ const express = require("express");
 const {
   createAppointment,
   getMyAppointments,
+  getAppointmentById,
   getBookedSlots,
   cancelAppointment,
-  getDoctorAppointments,
-  setStatus,
+  rescheduleAppointment,
 } = require("../controllers/appointmentController");
 const protect = require("../middleware/authMiddleware");
+const role = require("../middleware/roleMiddleware");
 
 const router = express.Router();
 
-const role = require("../middleware/roleMiddleware");
-
-router.get("/doctor", protect, role("doctor"), getDoctorAppointments);
-router.put("/:id/status", protect, role("doctor"), setStatus);
 router.post("/", protect, role("user"), createAppointment);
-router.get("/my", protect, getMyAppointments);
+router.get("/my", protect, role("user"), getMyAppointments);
 router.get("/booked-slots", protect, getBookedSlots);
-router.put("/:id/cancel", protect, cancelAppointment);
+router.get("/:id", protect, getAppointmentById);
+router.put("/:id/cancel", protect, role("user"), cancelAppointment);
+router.put("/:id/reschedule", protect, role("user"), rescheduleAppointment);
 
 module.exports = router;
