@@ -4,6 +4,7 @@ import AuthShell from "../components/AuthShell";
 import FormField from "../components/FormField";
 import Icon from "../components/Icons";
 import PasswordField from "../components/PasswordField";
+import { ROLE_HOME } from "../components/ProtectedRoute";
 import { useAuth } from "../hooks/useAuth";
 import { useLanguage } from "../hooks/useLanguage";
 import { usePageTitle } from "../hooks/usePageTitle";
@@ -28,7 +29,7 @@ function Register() {
   const navigate = useNavigate();
   const { t, language } = useLanguage();
   usePageTitle(t("createAccount"));
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, user } = useAuth();
 
   const [form, setForm] = useState({
     name: "",
@@ -41,7 +42,7 @@ function Register() {
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  if (isLoggedIn) return <Navigate to="/" replace />;
+  if (isLoggedIn) return <Navigate to={ROLE_HOME[user?.role] || "/patient/dashboard"} replace />;
 
   const handleChange = (event) => {
     const { name, value } = event.target;

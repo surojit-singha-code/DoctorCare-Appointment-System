@@ -16,7 +16,11 @@ const DEMO = {
   Doctor: { email: "doctor@demo.com", password: "Doctor@123" },
   Admin: { email: "admin@demo.com", password: "Admin@123" },
 };
-const HOME = { doctor: "/doctor/dashboard", admin: "/admin/dashboard" };
+const HOME = {
+  user: "/patient/dashboard",
+  doctor: "/doctor/dashboard",
+  admin: "/admin/dashboard",
+};
 
 function Login() {
   const location = useLocation();
@@ -30,9 +34,13 @@ function Login() {
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const redirectTo = location.state?.from || "/";
+  const redirectTo = location.state?.from;
 
-  if (isLoggedIn) return <Navigate to={HOME[user.role] || redirectTo} replace />;
+  if (isLoggedIn) {
+    const defaultHome = HOME[user.role] || "/patient/dashboard";
+    const target = user.role === "user" && redirectTo ? redirectTo : defaultHome;
+    return <Navigate to={target} replace />;
+  }
 
   const handleChange = (event) => {
     const { name, value } = event.target;
