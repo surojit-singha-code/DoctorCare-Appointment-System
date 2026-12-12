@@ -1,36 +1,57 @@
 const router = require("express").Router();
 const protect = require("../middleware/authMiddleware");
 const role = require("../middleware/roleMiddleware");
-const User = require("../models/User");
-const Doctor = require("../models/Doctor");
-const Appointment = require("../models/Appointment");
+const {
+  getOverview,
+  getDoctorsAdmin,
+  createDoctor,
+  updateDoctor,
+  setDoctorApproval,
+  removeDoctor,
+  getPatientsAdmin,
+  getPatientDetailAdmin,
+  togglePatientStatus,
+  cancelAppointmentAdmin,
+  getSpecializations,
+  createSpecialization,
+  updateSpecialization,
+  deleteSpecialization,
+  getReviewsAdmin,
+  moderateReview,
+  getReports,
+  exportReportCSV,
+  getSettingsAdmin,
+  updateSettingsAdmin,
+} = require("../controllers/adminController");
 
 router.use(protect, role("admin"));
 
-router.get("/overview", async (req, res) => {
-  const [users, doctors, appointments] = await Promise.all([
-    User.find().select("name email role"),
-    Doctor.find().sort({ name: 1 }),
-    Appointment.find().populate("patient", "name").populate("doctor", "name").sort({ date: -1 }),
-  ]);
-  res.json({ users, doctors, appointments });
-});
+router.get("/overview", getOverview);
 
-router.delete("/doctors/:id", async (req, res) => {
-  if (await Doctor.exists({ _id: req.params.id, user: { $ne: null } })) {
-    return res.status(403).json({ message: "This doctor has a login account and cannot be removed" });
-  }
-  if (await Appointment.exists({ doctor: req.params.id })) {
-    return res.status(409).json({ message: "This doctor has appointments and cannot be removed" });
-  }
-  await Doctor.findByIdAndDelete(req.params.id);
-  res.json({ message: "Doctor removed" });
-});
+router.get("/doctors", getDoctorsAdmin);
+router.post("/doctors", createDoctor);
+router.put("/doctors/:id", updateDoctor);
+router.put("/doctors/:id/approval", setDoctorApproval);
+router.delete("/doctors/:id", removeDoctor);
 
-router.put("/appointments/:id/cancel", async (req, res) => {
-  const updated = await Appointment.findOneAndUpdate({ _id: req.params.id, status: "Upcoming" }, { status: "Cancelled" });
-  if (!updated) return res.status(404).json({ message: "Upcoming appointment not found" });
-  res.json({ message: "Cancelled" });
-});
+router.get("/patients", getPatientsAdmin);
+router.get("/patients/:id", getPatientDetailAdmin);
+router.put("/patients/:id/status", togglePatientStatus);
+
+router.put("/appointments/:id/cancel", cancelAppointmentAdmin);
+
+router.get("/specializations", getSpecializations);
+router.post("/specializations", createSpecialization);
+router.put("/specializations/:id", updateSpecialization);
+router.delete("/specializations/:id", deleteSpecialization);
+
+router.get("/reviews", getReviewsAdmin);
+router.put("/reviews/:id/moderate", moderateReview);
+
+router.get("/reports", getReports);
+router.get("/reports/export", exportReportCSV);
+
+router.get("/settings", getSettingsAdmin);
+router.put("/settings", updateSettingsAdmin);
 
 module.exports = router;
