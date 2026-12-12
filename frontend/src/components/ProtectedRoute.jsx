@@ -1,11 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { ROLE_HOME } from "../constants/brand";
 import { useAuth } from "../hooks/useAuth";
-
-export const ROLE_HOME = {
-  user: "/patient/dashboard",
-  doctor: "/doctor/dashboard",
-  admin: "/admin/dashboard",
-};
 
 function ProtectedRoute({ role }) {
   const { isLoggedIn, user } = useAuth();

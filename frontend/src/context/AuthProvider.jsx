@@ -53,10 +53,21 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (localStorage.getItem(TOKEN_KEY)) {
-      refreshUser();
-    }
-  }, [refreshUser]);
+    if (!localStorage.getItem(TOKEN_KEY)) return;
+    let active = true;
+    api
+      .get("/auth/me")
+      .then(({ data }) => {
+        if (active && data?.user) {
+          localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+          setUser(data.user);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const value = useMemo(
     () => ({

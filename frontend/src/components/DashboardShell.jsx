@@ -69,12 +69,9 @@ function LanguageSwitcher() {
 export default function DashboardShell({ roleTheme, roleLabel, navItems, notificationsPath, homePath }) {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [openAt, setOpenAt] = useState(null);
+  const drawerOpen = openAt === pathname;
   const [unreadCount, setUnreadCount] = useState(0);
-
-  useEffect(() => {
-    setDrawerOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     let active = true;
@@ -94,7 +91,7 @@ export default function DashboardShell({ roleTheme, roleLabel, navItems, notific
         <div
           className="dash-backdrop"
           aria-hidden="true"
-          onClick={() => setDrawerOpen(false)}
+          onClick={() => setOpenAt(null)}
         />
       )}
 
@@ -113,7 +110,7 @@ export default function DashboardShell({ roleTheme, roleLabel, navItems, notific
             type="button"
             className="btn btn-ghost btn-icon dash-close-mobile"
             aria-label="Close navigation"
-            onClick={() => setDrawerOpen(false)}
+            onClick={() => setOpenAt(null)}
           >
             <Icon name="close" size={18} />
           </button>
@@ -151,7 +148,7 @@ export default function DashboardShell({ roleTheme, roleLabel, navItems, notific
               type="button"
               className="btn btn-ghost btn-icon dash-menu-btn"
               aria-label="Open navigation"
-              onClick={() => setDrawerOpen(true)}
+              onClick={() => setOpenAt(pathname)}
             >
               <Icon name="menu" size={20} />
             </button>

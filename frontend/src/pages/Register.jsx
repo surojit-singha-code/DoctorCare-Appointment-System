@@ -4,7 +4,7 @@ import AuthShell from "../components/AuthShell";
 import FormField from "../components/FormField";
 import Icon from "../components/Icons";
 import PasswordField from "../components/PasswordField";
-import { ROLE_HOME } from "../components/ProtectedRoute";
+import { ROLE_HOME } from "../constants/brand";
 import { useAuth } from "../hooks/useAuth";
 import { useLanguage } from "../hooks/useLanguage";
 import { usePageTitle } from "../hooks/usePageTitle";

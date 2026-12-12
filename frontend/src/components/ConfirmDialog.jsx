@@ -21,13 +21,20 @@ function ConfirmDialog({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (open) {
-      setReason("");
-      if (!dialog.open) dialog.showModal();
-    } else if (dialog.open) {
-      dialog.close();
-    }
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  const handleClose = () => {
+    setReason("");
+    onClose();
+  };
+
+  const handleConfirm = () => {
+    const val = reason.trim();
+    setReason("");
+    onConfirm(val);
+  };
 
   return (
     <dialog
@@ -36,7 +43,7 @@ function ConfirmDialog({
       aria-labelledby="dialog-title"
       onCancel={(event) => {
         event.preventDefault();
-        if (!busy) onClose();
+        if (!busy) handleClose();
       }}
     >
       <h2 id="dialog-title">{title}</h2>
@@ -54,13 +61,13 @@ function ConfirmDialog({
         </div>
       )}
       <div className="dialog-actions">
-        <button type="button" className="btn btn-outline" onClick={onClose} disabled={busy}>
+        <button type="button" className="btn btn-outline" onClick={handleClose} disabled={busy}>
           {cancelLabel}
         </button>
         <button
           type="button"
           className={`btn ${tone === "primary" ? "btn-primary" : "btn-danger"}`}
-          onClick={() => onConfirm(reason.trim())}
+          onClick={handleConfirm}
           disabled={busy || (requireReason && !reason.trim())}
         >
           {confirmLabel}

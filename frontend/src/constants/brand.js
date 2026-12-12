@@ -10,3 +10,9 @@ export const BRAND = {
     return pageTitle ? `${pageTitle} | ${this.appName}` : this.appName;
   },
 };
+
+export const ROLE_HOME = {
+  user: "/patient/dashboard",
+  doctor: "/doctor/dashboard",
+  admin: "/admin/dashboard",
+};

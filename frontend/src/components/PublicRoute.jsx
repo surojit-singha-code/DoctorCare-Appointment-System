@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom";
+import { ROLE_HOME } from "../constants/brand";
 import { useAuth } from "../hooks/useAuth";
-import { ROLE_HOME } from "./ProtectedRoute";
 
 /**
  * Ensures authenticated users are routed to their role-specific portal
