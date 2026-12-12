@@ -1,15 +1,32 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-// Accessible modal built on the native <dialog> element (focus trap + Escape handled by the browser).
-function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel, busy, onConfirm, onClose }) {
+function ConfirmDialog({
+  open,
+  title,
+  text,
+  confirmLabel = "Confirm",
+  cancelLabel = "Cancel",
+  tone = "danger",
+  requireReason = false,
+  reasonLabel = "Reason",
+  reasonPlaceholder = "Enter reason...",
+  busy = false,
+  onConfirm,
+  onClose,
+}) {
   const dialogRef = useRef(null);
+  const [reason, setReason] = useState("");
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (open) {
+      setReason("");
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
   }, [open]);
 
   return (
@@ -24,11 +41,28 @@ function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel, busy, onC
     >
       <h2 id="dialog-title">{title}</h2>
       <p>{text}</p>
+      {requireReason && (
+        <div className="field" style={{ marginTop: "1rem" }}>
+          <label htmlFor="confirm-reason">{reasonLabel}</label>
+          <textarea
+            id="confirm-reason"
+            rows={2}
+            value={reason}
+            placeholder={reasonPlaceholder}
+            onChange={(e) => setReason(e.target.value)}
+          />
+        </div>
+      )}
       <div className="dialog-actions">
         <button type="button" className="btn btn-outline" onClick={onClose} disabled={busy}>
           {cancelLabel}
         </button>
-        <button type="button" className="btn btn-danger" onClick={onConfirm} disabled={busy}>
+        <button
+          type="button"
+          className={`btn ${tone === "primary" ? "btn-primary" : "btn-danger"}`}
+          onClick={() => onConfirm(reason.trim())}
+          disabled={busy || (requireReason && !reason.trim())}
+        >
           {confirmLabel}
         </button>
       </div>
