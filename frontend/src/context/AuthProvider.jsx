@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "./auth-context";
+import api from "../services/api";
 
 const USER_KEY = "doctorcare_user";
 const TOKEN_KEY = "doctorcare_token";
@@ -22,15 +23,51 @@ export function AuthProvider({ children }) {
     setUser(userData);
   }, []);
 
+  const updateUser = useCallback((partial) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, ...partial };
+      localStorage.setItem(USER_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem(USER_KEY);
     localStorage.removeItem(TOKEN_KEY);
     setUser(null);
   }, []);
 
+  const refreshUser = useCallback(async () => {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return;
+    try {
+      const { data } = await api.get("/auth/me");
+      if (data?.user) {
+        localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+        setUser(data.user);
+      }
+    } catch {
+      // 401/403 handled by interceptor or ignored if offline
+    }
+  }, []);
+
+  useEffect(() => {
+    if (localStorage.getItem(TOKEN_KEY)) {
+      refreshUser();
+    }
+  }, [refreshUser]);
+
   const value = useMemo(
-    () => ({ user, login, logout, isLoggedIn: Boolean(user) }),
-    [user, login, logout]
+    () => ({
+      user,
+      login,
+      logout,
+      updateUser,
+      refreshUser,
+      isLoggedIn: Boolean(user),
+    }),
+    [user, login, logout, updateUser, refreshUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
