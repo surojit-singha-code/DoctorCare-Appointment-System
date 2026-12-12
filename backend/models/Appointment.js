@@ -59,7 +59,7 @@ const appointmentSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: ["Pending", "Confirmed", "Upcoming", "Completed", "Cancelled", "Rejected"],
-      default: "Pending",
+      default: "Upcoming",
     },
 
     doctorRemarks: {

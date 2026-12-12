@@ -9,7 +9,7 @@ const platformSettingSchema = new mongoose.Schema(
     },
     platformName: {
       type: String,
-      default: "DoctorCare",
+      default: "Doctor Care Appointment System",
       trim: true,
     },
     supportEmail: {
