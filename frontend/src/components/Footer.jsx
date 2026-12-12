@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BRAND } from "../constants/brand";
 import Icon from "./Icons";
 import { useLanguage } from "../hooks/useLanguage";
 
@@ -9,11 +10,11 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <Link to="/" className="brand brand-light">
+          <Link to="/" className="brand brand-light" aria-label={BRAND.appName} title={BRAND.appName}>
             <span className="brand-mark">
               <Icon name="logo" size={18} />
             </span>
-            <span className="brand-name">DoctorCare</span>
+            <span className="brand-name">{BRAND.shortName}</span>
           </Link>
           <p className="footer-note">{t("footerNote")}</p>
         </div>
@@ -35,7 +36,7 @@ function Footer() {
 
       <div className="container">
         <div className="footer-bottom">
-          © {new Date().getFullYear()} DoctorCare. {t("rights")}
+          © {new Date().getFullYear()} {BRAND.appName}. {t("rights")}
         </div>
       </div>
     </footer>

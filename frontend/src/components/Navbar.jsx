@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { BRAND } from "../constants/brand";
 import Icon from "./Icons";
 import { useAuth } from "../hooks/useAuth";
 import { useLanguage } from "../hooks/useLanguage";
@@ -119,12 +120,12 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" aria-label={BRAND.appName} title={BRAND.appName}>
           <span className="brand-mark">
             <Icon name="logo" size={18} />
           </span>
           <span className="brand-text">
-            <span className="brand-name">DoctorCare</span>
+            <span className="brand-name">{BRAND.shortName}</span>
             <small>{t("brandTagline")}</small>
           </span>
         </Link>
