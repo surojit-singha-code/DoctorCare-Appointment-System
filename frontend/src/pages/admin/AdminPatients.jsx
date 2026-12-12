@@ -22,20 +22,28 @@ export default function AdminPatients() {
   const [toggling, setToggling] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
-    try {
-      setPatients(await getAdminPatients());
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load patients"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getAdminPatients()
+      .then((d) => {
+        if (active) setPatients(d);
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load patients"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick, toast]);
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();

@@ -23,20 +23,28 @@ export default function AdminSpecializations() {
   const [deleting, setDeleting] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
-    try {
-      setItems(await getAdminSpecializations());
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load specializations"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getAdminSpecializations()
+      .then((d) => {
+        if (active) setItems(d);
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load specializations"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick, toast]);
 
   const handleSave = async (e) => {
     e.preventDefault();

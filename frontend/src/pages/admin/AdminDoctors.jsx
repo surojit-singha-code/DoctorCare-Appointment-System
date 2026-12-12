@@ -45,20 +45,28 @@ export default function AdminDoctors() {
   const [removingDoc, setRemovingDoc] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
-    try {
-      setDoctors(await getAdminDoctors());
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load doctors"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getAdminDoctors()
+      .then((d) => {
+        if (active) setDoctors(d);
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load doctors"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick, toast]);
 
   const specializations = useMemo(
     () => [...new Set(doctors.map((d) => d.specialization))].sort(),

@@ -17,20 +17,28 @@ export default function AdminReviews() {
   const [modForm, setModForm] = useState({ status: "Published", moderationNote: "" });
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
-    try {
-      setReviews(await getAdminReviews());
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load reviews"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getAdminReviews()
+      .then((d) => {
+        if (active) setReviews(d);
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load reviews"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick, toast]);
 
   const handleModerate = async (e) => {
     e.preventDefault();

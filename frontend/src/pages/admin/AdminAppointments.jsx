@@ -20,21 +20,28 @@ export default function AdminAppointments() {
   const [cancelling, setCancelling] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
-    try {
-      const data = await getAdminOverview();
-      setAppointments(data.appointments || []);
-    } catch (err) {
-      toast.error(getErrorMessage(err, "Failed to load appointments"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getAdminOverview()
+      .then((data) => {
+        if (active) setAppointments(data.appointments || []);
+      })
+      .catch((err) => {
+        if (active) toast.error(getErrorMessage(err, "Failed to load appointments"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick, toast]);
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();

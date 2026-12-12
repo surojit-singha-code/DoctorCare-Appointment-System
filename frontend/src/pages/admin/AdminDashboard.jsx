@@ -14,21 +14,29 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = async () => {
+  const [tick, setTick] = useState(0);
+  const load = () => {
     setLoading(true);
     setError("");
-    try {
-      setData(await getAdminOverview());
-    } catch (err) {
-      setError(getErrorMessage(err, "Failed to load admin overview"));
-    } finally {
-      setLoading(false);
-    }
+    setTick((n) => n + 1);
   };
 
   useEffect(() => {
-    load();
-  }, []);
+    let active = true;
+    getAdminOverview()
+      .then((d) => {
+        if (active) setData(d);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, "Failed to load admin overview"));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [tick]);
 
   if (loading) return <Spinner label="Loading platform analytics..." />;
   if (error || !data) {
