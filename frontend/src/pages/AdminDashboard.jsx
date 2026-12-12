@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { BRAND } from "../constants/brand";
+import { usePageTitle } from "../hooks/usePageTitle";
 import api from "../services/api";
 import { Spinner } from "../components/StateMessage";
 import { formatDate, getErrorMessage } from "../utils/format";
@@ -6,6 +8,7 @@ import { formatDate, getErrorMessage } from "../utils/format";
 const EMPTY = { name: "", specialization: "", hospital: "", consultationFee: "", availableSlots: "" };
 
 export default function AdminDashboard() {
+  usePageTitle("Admin Dashboard");
   const [data, setData] = useState(null);
   const [form, setForm] = useState(EMPTY);
   const [tab, setTab] = useState("Doctors");
@@ -35,7 +38,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="container section">
-      <div className="page-title"><h1>Admin dashboard</h1></div>
+      <div className="page-title"><h1>Admin Dashboard</h1><p className="muted">{BRAND.appName}</p></div>
       {msg && <div className="alert alert-info" role="status">{msg}</div>}
       <div className="tabs" role="tablist">
         {Object.keys(rows).map((n) => (

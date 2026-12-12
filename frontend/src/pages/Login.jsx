@@ -6,6 +6,7 @@ import Icon from "../components/Icons";
 import PasswordField from "../components/PasswordField";
 import { useAuth } from "../hooks/useAuth";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { loginUser } from "../services/authService";
 import { getErrorMessage } from "../utils/format";
 import { isValidEmail } from "../utils/validation";
@@ -20,6 +21,7 @@ const HOME = { doctor: "/doctor/dashboard", admin: "/admin/dashboard" };
 function Login() {
   const location = useLocation();
   const { t } = useLanguage();
+  usePageTitle(t("login"));
   const { login, isLoggedIn, user } = useAuth();
   const [tab, setTab] = useState("Patient");
 

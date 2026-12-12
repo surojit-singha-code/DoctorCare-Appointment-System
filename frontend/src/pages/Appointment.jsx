@@ -7,12 +7,14 @@ import StateMessage, { Spinner } from "../components/StateMessage";
 import { useAuth } from "../hooks/useAuth";
 import { useDoctor } from "../hooks/useDoctor";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { createAppointment, getBookedSlots } from "../services/appointmentService";
 import { formatCurrency, formatDate, getErrorMessage, todayISO } from "../utils/format";
 
 function Appointment() {
   const { doctorId } = useParams();
   const { t } = useLanguage();
+  usePageTitle(t("bookYourAppointment"));
   const { user } = useAuth();
   const { doctor, loading, error } = useDoctor(doctorId);
 

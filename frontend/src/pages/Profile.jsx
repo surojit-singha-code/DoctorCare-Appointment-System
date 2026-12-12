@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { usePageTitle } from "../hooks/usePageTitle";
 import api from "../services/api";
 import { getErrorMessage } from "../utils/format";
 
 const FIELDS = { age: "Age", height: "Height (cm)", weight: "Weight (kg)", bloodGroup: "Blood group", address: "Address" };
 
 export default function Profile() {
+  usePageTitle("My Profile");
   const [form, setForm] = useState({});
   const [msg, setMsg] = useState("");
   const fail = (e) => setMsg(getErrorMessage(e, "Something went wrong"));

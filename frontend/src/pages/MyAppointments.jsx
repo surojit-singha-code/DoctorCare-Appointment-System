@@ -6,6 +6,7 @@ import Icon from "../components/Icons";
 import StateMessage, { Spinner } from "../components/StateMessage";
 import { useAppointments } from "../hooks/useAppointments";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { cancelAppointment } from "../services/appointmentService";
 import { formatCurrency, formatDate, getErrorMessage } from "../utils/format";
 
@@ -19,6 +20,7 @@ const TABS = ["All", "Upcoming", "Completed", "Cancelled"];
 
 function MyAppointments() {
   const { t } = useLanguage();
+  usePageTitle(t("myAppointments"));
   const { items, loading, error, retry, replaceItem } = useAppointments();
 
   const [tab, setTab] = useState("All");

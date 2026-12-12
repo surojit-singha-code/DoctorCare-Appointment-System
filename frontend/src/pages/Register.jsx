@@ -6,6 +6,7 @@ import Icon from "../components/Icons";
 import PasswordField from "../components/PasswordField";
 import { useAuth } from "../hooks/useAuth";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { registerUser } from "../services/authService";
 import { getErrorMessage } from "../utils/format";
 import { isValidEmail, isValidPhone } from "../utils/validation";
@@ -26,6 +27,7 @@ const UI_TO_PROFILE_LANGUAGE = { en: "English", bn: "Bengali", hi: "Hindi", mr: 
 function Register() {
   const navigate = useNavigate();
   const { t, language } = useLanguage();
+  usePageTitle(t("createAccount"));
   const { isLoggedIn } = useAuth();
 
   const [form, setForm] = useState({

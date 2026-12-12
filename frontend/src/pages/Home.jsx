@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Icon from "../components/Icons";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { QUICK_SPECIALTIES } from "../constants/specialties";
 import { STEPS } from "../constants/steps";
 
@@ -9,6 +10,7 @@ const BENEFITS = ["why1", "why2", "why3", "why4"];
 
 function Home() {
   const { t } = useLanguage();
+  usePageTitle(t("home"));
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
 

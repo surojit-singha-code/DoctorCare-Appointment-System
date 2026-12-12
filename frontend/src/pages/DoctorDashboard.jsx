@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
+import { BRAND } from "../constants/brand";
+import { usePageTitle } from "../hooks/usePageTitle";
 import api from "../services/api";
 import { Spinner } from "../components/StateMessage";
 import { formatDate, getErrorMessage, todayISO } from "../utils/format";
 
 export default function DoctorDashboard() {
+  usePageTitle("Doctor Dashboard");
   const [data, setData] = useState(null);
   const [tab, setTab] = useState("All");
   const [slots, setSlots] = useState("");
@@ -26,7 +29,7 @@ export default function DoctorDashboard() {
 
   return (
     <div className="container section">
-      <div className="page-title"><h1>{data.doctor.name}</h1><p className="muted">Doctor dashboard</p></div>
+      <div className="page-title"><h1>{data.doctor.name}</h1><p className="muted">Doctor Dashboard · {BRAND.appName}</p></div>
       {msg && <div className="alert alert-info" role="status">{msg}</div>}
       <div className="card confirmation-actions">
         <label htmlFor="slots">Available slots (comma separated)</label>

@@ -4,12 +4,14 @@ import Icon from "../components/Icons";
 import StateMessage, { Spinner } from "../components/StateMessage";
 import { useDoctor } from "../hooks/useDoctor";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { formatCurrency } from "../utils/format";
 
 function DoctorProfile() {
   const { id } = useParams();
   const { t } = useLanguage();
   const { doctor, loading, error } = useDoctor(id);
+  usePageTitle(doctor?.name || t("doctors"));
 
   if (loading) {
     return (

@@ -1,5 +1,6 @@
 import Icon from "../components/Icons";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const HELPLINES = [
   { number: "112", label: "helpline112" },
@@ -18,6 +19,7 @@ const CHECKLIST = [
 
 function Emergency() {
   const { t } = useLanguage();
+  usePageTitle(t("emergency"));
 
   return (
     <>

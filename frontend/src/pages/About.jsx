@@ -1,18 +1,21 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icons";
+import { BRAND } from "../constants/brand";
 import { STEPS } from "../constants/steps";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const BENEFITS = ["why1", "why2", "why3", "why4", "why5"];
 
 function About() {
   const { t } = useLanguage();
+  usePageTitle(t("about"));
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <h1>{t("about")} DoctorCare</h1>
+          <h1>{t("about")} {BRAND.appName}</h1>
           <p className="lead">{t("aboutSubtitle")}</p>
         </div>
       </section>

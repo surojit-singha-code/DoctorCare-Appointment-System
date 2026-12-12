@@ -5,9 +5,11 @@ import Icon from "../components/Icons";
 import StateMessage, { DoctorGridSkeleton } from "../components/StateMessage";
 import { useDoctors } from "../hooks/useDoctors";
 import { useLanguage } from "../hooks/useLanguage";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 function Doctors() {
   const { t } = useLanguage();
+  usePageTitle(t("findDoctors"));
   const { doctors, loading, error, retry } = useDoctors();
   const [params, setParams] = useSearchParams();
 
