@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Icon from "./Icons";
+import { useAuth } from "../hooks/useAuth";
 import { useLanguage } from "../hooks/useLanguage";
 import { formatCurrency, getInitials } from "../utils/format";
 
@@ -17,6 +18,10 @@ export function DoctorAvatar({ doctor, size = "md" }) {
 
 function DoctorCard({ doctor }) {
   const { t } = useLanguage();
+  const { user } = useAuth();
+  const isPatient = user?.role === "user";
+  const profileTo = isPatient ? `/patient/doctors/${doctor._id}` : `/doctor/${doctor._id}`;
+  const bookTo = isPatient ? `/patient/book/${doctor._id}` : `/appointment/${doctor._id}`;
 
   return (
     <article className="card doctor-card">
@@ -50,6 +55,12 @@ function DoctorCard({ doctor }) {
         )}
       </ul>
 
+      {doctor.bio && (
+        <p className="muted" style={{ fontSize: "0.875rem" }}>
+          {doctor.bio.length > 95 ? `${doctor.bio.slice(0, 95)}...` : doctor.bio}
+        </p>
+      )}
+
       <dl className="stat-row">
         <div>
           <dt>{t("rating")}</dt>
@@ -68,10 +79,10 @@ function DoctorCard({ doctor }) {
       </dl>
 
       <div className="card-actions">
-        <Link to={`/doctor/${doctor._id}`} className="btn btn-outline">
+        <Link to={profileTo} className="btn btn-outline">
           {t("viewProfile")}
         </Link>
-        <Link to={`/appointment/${doctor._id}`} className="btn btn-primary">
+        <Link to={bookTo} className="btn btn-primary">
           {t("bookNow")}
         </Link>
       </div>
