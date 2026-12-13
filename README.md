@@ -99,42 +99,24 @@ cd DoctorCare-Appointment-System
 
 ```bash
 cd backend
-cp .env.example .env
 npm install
 npm run seed   # Optional: inserts 4 sample doctors
 npm run dev    # Starts API on http://localhost:5000
 ```
 
-**`backend/.env` Variables:**
-
-| Variable | Description | Example |
-| --- | --- | --- |
-| `MONGO_URI` | MongoDB connection string | `mongodb://127.0.0.1:27017/doctorcare` |
-| `JWT_SECRET` | Secret key for signing JWT tokens | `replace-with-a-long-random-string` |
-| `PORT` | Backend server port | `5000` |
-| `CLIENT_URL` | Allowed CORS origin(s), comma-separated | `http://localhost:5173` |
-| `SEED_DEMO` | Auto-seed demo accounts & metadata on boot | `true` |
-
 ### 3. Frontend Setup
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev    # Starts Vite dev server on http://localhost:5173
 ```
-
-**`frontend/.env` Variables:**
-
-| Variable | Description | Example |
-| --- | --- | --- |
-| `VITE_API_URL` | Base URL for backend REST API | `http://localhost:5000/api` |
 
 ---
 
 ## Demo Login Credentials
 
-When `SEED_DEMO=true` is enabled on the backend, the following real database accounts are automatically available on the login page:
+The following demo accounts are available on the login page:
 
 | Role | Email | Password | Dashboard Route |
 | --- | --- | --- | --- |
