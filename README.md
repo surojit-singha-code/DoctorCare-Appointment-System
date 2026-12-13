@@ -51,12 +51,3 @@ npm run dev               # Runs on http://localhost:5173
 | Patient | `patient@demo.com` | `Patient@123` | `/patient/dashboard` |
 | Doctor | `doctor@demo.com` | `Doctor@123` | `/doctor/dashboard` |
 | Admin | `admin@demo.com` | `Admin@123` | `/admin/dashboard` |
-
-## Documentation
-
-- [PROJECT_AUDIT.md](PROJECT_AUDIT.md) — Initial codebase audit and identified gaps
-- [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) — Architecture, database, and UI plan
-- [FEATURE_CHECKLIST.md](FEATURE_CHECKLIST.md) — Implementation and testing status matrix
-- [DATABASE_DOCUMENTATION.md](DATABASE_DOCUMENTATION.md) — Collections, relationships, constraints, and migrations
-- [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — Complete REST API reference
-- [REBRANDING_REPORT.md](REBRANDING_REPORT.md) — Branding standardization summary
