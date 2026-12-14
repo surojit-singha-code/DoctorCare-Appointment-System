@@ -185,6 +185,10 @@ export default function DashboardShell({ roleTheme, roleLabel, navItems, notific
         <main id="main" className="dash-content">
           <Outlet />
         </main>
+
+        <footer className="dash-footer">
+          © {new Date().getFullYear()} {BRAND.appName} · Developed by Surojit Singha, Soumi Bera
+        </footer>
       </div>
     </div>
   );

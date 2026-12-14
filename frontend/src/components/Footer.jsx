@@ -36,7 +36,7 @@ function Footer() {
 
       <div className="container">
         <div className="footer-bottom">
-          © {new Date().getFullYear()} {BRAND.appName}. {t("rights")}
+          © {new Date().getFullYear()} {BRAND.appName}. {t("rights")} · Developed by Surojit Singha, Soumi Bera
         </div>
       </div>
     </footer>
