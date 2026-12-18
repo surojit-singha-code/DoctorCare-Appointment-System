@@ -4,6 +4,7 @@ const Doctor = require("../models/Doctor");
 const Specialization = require("../models/Specialization");
 const PlatformSetting = require("../models/PlatformSetting");
 const Appointment = require("../models/Appointment");
+const SAMPLE_DOCTORS = require("../constants/sampleDoctors");
 
 const DEFAULT_SPECIALIZATIONS = [
   { name: "Cardiologist", description: "Heart and cardiovascular care" },
@@ -67,8 +68,12 @@ async function ensureBaseMetadata() {
   );
 }
 
-// Creates the demo logins if missing. Never deletes or resets existing user data.
+// Creates the demo logins and sample doctors if missing. Never deletes or resets existing user data.
 async function ensureDemoAccounts() {
+  for (const doc of SAMPLE_DOCTORS) {
+    await Doctor.updateOne({ name: doc.name }, { $setOnInsert: doc }, { upsert: true });
+  }
+
   const demo = [
     ["Demo Patient", "patient@demo.com", "Patient@123", "user"],
     ["Dr. Amit Sharma", "doctor@demo.com", "Doctor@123", "doctor"],
